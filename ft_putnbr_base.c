@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 02:41:28 by rbennace          #+#    #+#             */
-/*   Updated: 2026/11/18 20:16:16 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/11/18 20:38:52 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	ft_putnbr_base(int nbr, char *base)
 	return (ft_putunbr_base((unsigned int)nbr, base));
 }
 
-static int	is_valid(const char *s)
+int	is_valid(const char *s)
 {
 	if (!s)
 		return (0);
@@ -62,7 +62,7 @@ static int	is_valid(const char *s)
 	return (1);
 }
 
-static unsigned long	ft_strlen(const char *str)
+unsigned long	ft_strlen(const char *str)
 {
 	unsigned long	i;
 
