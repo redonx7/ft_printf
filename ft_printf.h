@@ -6,7 +6,7 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:29:49 by rbennace          #+#    #+#             */
-/*   Updated: 2026/11/20 20:46:10 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/11/20 21:03:08 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,5 @@ long			ft_putstr(char *s);
 long			ft_putchar(char c);
 
 int				is_valid(const char *params);
-
-char			*ft_strchr(const char *str, int c);
 
 #endif

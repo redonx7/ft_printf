@@ -6,13 +6,12 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 02:41:28 by rbennace          #+#    #+#             */
-/*   Updated: 2026/11/20 20:45:59 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/11/20 21:03:38 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <unistd.h>
 #include "ft_printf.h"
-#include <limits.h>
 
 int	ft_putunbr_base(unsigned int nbr, char *base)
 {
@@ -76,7 +75,7 @@ int	is_valid(const char *s)
 	return (1);
 }
 
-char	*ft_strchr(const char *str, int c)
+static char	*ft_strchr(const char *str, int c)
 {
 	char	ch;
 	int		i;
