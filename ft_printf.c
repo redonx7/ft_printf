@@ -6,12 +6,24 @@
 /*   By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:26:34 by rbennace          #+#    #+#             */
-/*   Updated: 2026/11/18 23:05:15 by rbennace         ###   ########.fr       */
+/*   Updated: 2026/11/20 20:45:46 by rbennace         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdarg.h>
 #include "ft_printf.h"
+
+unsigned long	ft_strlen(const char *str)
+{
+	unsigned long	i;
+
+	i = 0;
+	if (!str)
+		return (0);
+	while (str[i])
+		i++;
+	return (i);
+}
 
 static int	print_str(char *s)
 {
@@ -22,10 +34,16 @@ static int	print_str(char *s)
 
 static int	print_ptr(void *p)
 {
+	int	a;
+	int	b;
+
 	if (!p)
 		return (ft_putstr("(nil)"));
-	return (ft_putstr("0x") +
-			ft_putptr_base((unsigned long)p, "0123456789abcdef"));
+	a = ft_putstr("0x");
+	b = ft_putptr_base((unsigned long)p, "0123456789abcdef");
+	if (a < 0 || b < 0)
+		return (-1);
+	return (a + b);
 }
 
 static int	convert(char c, va_list args)
@@ -51,44 +69,29 @@ static int	convert(char c, va_list args)
 	return (0);
 }
 
-static int	print_printf(const char *params, int count, va_list args)
-{
-	while (*params)
-	{
-		if (count < 0)
-		{
-			va_end(args);
-			return (-1);
-		}
-		if (*params == '%' && params[1])
-		{
-			params++;
-			count += convert(*params, args);
-		}
-		else if (*params != '%')
-		{
-			ft_putchar(*params);
-			count++;
-		}
-		params++;
-	}
-	return (count);
-}
-
 int	ft_printf(const char *params, ...)
 {
 	va_list	args;
 	int		count;
+	int		ret;
 
 	if (!is_valid(params))
 		return (-1);
 	va_start(args, params);
 	count = 0;
-	count += print_printf(params, count, args);
-	if (count < 0)
+	while (*params)
 	{
-		va_end(args);
-		return (-1);
+		if (*params == '%')
+			ret = convert(*++params, args);
+		else
+			ret = ft_putchar(*params);
+		if (ret < 0)
+		{
+			va_end(args);
+			return (-1);
+		}
+		count += ret;
+		params++;
 	}
 	va_end(args);
 	return (count);
