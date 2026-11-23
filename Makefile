@@ -6,7 +6,7 @@
 #    By: rbennace <rbennace@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/13 20:47:32 by rbennace          #+#    #+#              #
-#    Updated: 2026/11/20 18:56:53 by rbennace         ###   ########.fr        #
+#    Updated: 2026/11/20 22:30:01 by rbennace         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,7 +15,7 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 SRCS = ft_printf.c all_putnbr_base.c ft_put.c
 OBJS = $(SRCS:.c=.o)
-HEADER = ft_printf.h
+HEADER = ft_printf.h ft_printfutils.h
 
 all: $(NAME)
 
